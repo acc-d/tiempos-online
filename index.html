@@ -51,7 +51,7 @@ h1,h2,h3,.event-name,.year-head h2,.section-title h2,.page-title h1,.admin-heade
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="cloud.js"></script>
+<script src="cloud.js"></script><script src="i18n.js"></script>
 <style id="menuAnimations">
 /* ===== Menú lateral animado ===== */
 :root{--menu-ease:cubic-bezier(.22,1,.36,1);--menu-bounce:cubic-bezier(.34,1.56,.64,1)}
@@ -87,6 +87,12 @@ h1,h2,h3,.event-name,.year-head h2,.section-title h2,.page-title h1,.admin-heade
 /* El logo no se selecciona con doble clic ni se arrastra */
 .brand,.brand-logo,.brand-logo img,.drawer-head img,.menu,.drawer-close{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .brand-logo img,.drawer-head img{-webkit-user-drag:none;user-drag:none}
+
+/* Botón de idioma EN / ES a la izquierda del de tema */
+.theme-switch:not(.lang-switch){min-width:74px;text-align:center}
+.lang-switch.theme-switch{right:max(232px,calc((100% - 1500px)/2 + 218px));min-width:42px;text-align:center}
+.lang-switch.theme-switch::after{content:none!important}
+@media(max-width:650px){.theme-switch:not(.lang-switch){min-width:0}.lang-switch.theme-switch{right:166px;font-size:11px;padding:8px 7px;min-width:0}}
 
 /* Fondo oscuro con desenfoque */
 .drawer-shade{transition:opacity .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease,visibility 0s linear .4s}
