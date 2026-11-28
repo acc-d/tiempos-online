@@ -77,6 +77,13 @@ h1,h2,h3,.event-name,.year-head h2,.section-title h2,.page-title h1,.admin-heade
 .home-mode .menu:hover{background:#0000000f}
 .dark-mode .home-mode .menu:hover,.dark-mode.home-mode .menu:hover{background:#ffffff17}
 
+/* Logo de la portada: negro en modo claro, blanco en modo oscuro */
+.home-mode .brand-logo img{transition:filter .4s ease}
+.dark-mode.home-mode .brand-logo img{filter:brightness(0) invert(1)}
+
+/* Fechas de las tarjetas: el número siempre oscuro sobre su fondo blanco */
+.date-badge b{color:#171717}
+
 /* Fondo oscuro con desenfoque */
 .drawer-shade{transition:opacity .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease,visibility 0s linear .4s}
 .drawer-shade.open{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:opacity .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease}
