@@ -58,6 +58,8 @@
     'Maqueta interactiva con datos de demostración. Los resultados, participantes y placas son ejemplos; se pueden reemplazar por los datos oficiales del rally.':
       'Interactive mock-up with demo data. Results, entrants and plates are examples; they can be replaced with the official rally data.',
     'Datos de ejemplo para demostración': 'Sample data for demonstration',
+    'Patrocinadores': 'Sponsors',
+    'Volver a la web VRC': 'Back to the VRC website',
     'En directo': 'Live',
     'EN DIRECTO': 'LIVE',
 

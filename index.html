@@ -196,6 +196,7 @@ h1,h2,h3,.event-name,.year-head h2,.section-title h2,.page-title h1,.admin-heade
 <section id="equiposPage" class="hidden"><nav class="sub-tabs" id="teamTabs"><button class="active" data-sub="inscritos">▣ Inscritos</button><button data-sub="penalizaciones">⚠ Penalizaciones</button><button data-sub="abandonos">✖ Abandonos</button></nav><section class="section"><div class="section-title"><div><h2 id="teamHeading">Inscritos</h2><small id="teamSub">Participantes del rally</small></div><div class="filter-row"><select class="select" id="categoryFilter"><option value="all">Todas las categorías</option></select><input class="search" id="teamSearch" placeholder="Buscar piloto o equipo…"></div></div><div class="table-wrap"><table><thead><tr id="teamHeaders"></tr></thead><tbody id="teamRows"></tbody></table></div></section></section>
 <section id="resultadosPage" class="hidden"><div class="section-title section"><div><h2>Resultados por tramo</h2><small>Selecciona una especial para consultar sus tiempos</small></div><div class="filter-row"><select class="select" id="resultCategory"><option value="all">Todos</option></select></div></div><nav class="stage-nav" id="stageNav"></nav><div class="results-layout"><section class="section"><div class="section-title"><div><h2 id="stageResultTitle">Resultados</h2><small id="stageResultMeta"></small></div><small><span class="live-tag">●</span> Tiempo del tramo</small></div><div class="table-wrap"><table class="result-table"><thead><tr><th>Pos.</th><th>Equipo</th><th>Vehículo</th><th>Cat.</th><th>Tiempo</th><th>Dif.</th></tr></thead><tbody id="stageResultRows"></tbody></table></div></section><section class="section"><div class="section-title"><div><h2>General</h2><small>Clasificación acumulada</small></div><small>Dif. al líder</small></div><div class="table-wrap"><table class="result-table"><thead><tr><th>Pos.</th><th>Equipo</th><th>Vehículo</th><th>Cat.</th><th>Tiempo</th><th>Dif.</th></tr></thead><tbody id="generalRows"></tbody></table></div></section></div></section>
 </section></main>
+<footer class="sponsors" aria-label="Patrocinadores"><div class="sponsors-title">Patrocinadores</div><div class="sponsor-marquee"><div class="sponsor-track"><div class="sponsor-group"><a class="sponsor" href="https://www.instant-gaming.com/?igr=VRCliga" target="_blank" rel="noopener" title="Instant Gaming"><img src="patrocinadores/instant-gaming.png" alt="Instant Gaming" loading="lazy"><span class="sponsor-label">INSTANT<br>GAMING</span></a><a class="sponsor" href="https://discord.gg/EGFWHhwKBE" target="_blank" rel="noopener" title="Assetto Corsa Server Hosting"><img src="patrocinadores/assetto-corsa-hosting.png" alt="Assetto Corsa Server Hosting" loading="lazy"></a><a class="sponsor" href="https://discord.gg/tPsp3Wpvn4" target="_blank" rel="noopener" title="MD Tracks"><img src="patrocinadores/md-tracks.png" alt="MD Tracks" loading="lazy"></a><a class="sponsor" href="https://www.instagram.com/borjaramonfotografia/" target="_blank" rel="noopener" title="Borja Ramón Fotografía"><img src="patrocinadores/borja-ramon-fotografia.png" alt="Borja Ramón Fotografía" loading="lazy"></a></div><div class="sponsor-group" aria-hidden="true"><a class="sponsor" href="https://www.instant-gaming.com/?igr=VRCliga" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" title="Instant Gaming"><img src="patrocinadores/instant-gaming.png" alt="" loading="lazy"><span class="sponsor-label">INSTANT<br>GAMING</span></a><a class="sponsor" href="https://discord.gg/EGFWHhwKBE" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" title="Assetto Corsa Server Hosting"><img src="patrocinadores/assetto-corsa-hosting.png" alt="" loading="lazy"></a><a class="sponsor" href="https://discord.gg/tPsp3Wpvn4" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" title="MD Tracks"><img src="patrocinadores/md-tracks.png" alt="" loading="lazy"></a><a class="sponsor" href="https://www.instagram.com/borjaramonfotografia/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" title="Borja Ramón Fotografía"><img src="patrocinadores/borja-ramon-fotografia.png" alt="" loading="lazy"></a></div></div></div></footer>
 <script>
 const events=[
  {id:'asturias-2026',year:2026,date:'2026-10-31',month:'OCT',days:'29–31',name:'17 Rally de Asturias Histórico',subtitle:'Carlos Sainz Tribute',type:'Campeonato de Asturias de Rallyes',plate:'17',tone:'p2',entries:48,status:'Finalizado'},
@@ -235,7 +236,7 @@ const itinerary=[
 // Complete the demo split sheet so every selectable special has example times.
 itinerary.filter(x=>x.stage.startsWith('TC')).forEach((stage,j)=>{const key='tc'+String(j+1).padStart(2,'0');crews.forEach((c,i)=>{if(c[key]===undefined){const retiredAt=c.num===5?6:c.num===10?2:99;if(j+1>=retiredAt){c[key]='—';return}const seconds=285+((j*41+i*17)%205);c[key]=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}.${String((i*137+j*79+423)%1000).padStart(3,'0')}`}})});
 const cloneData=x=>JSON.parse(JSON.stringify(x)),detailStore={},demoPenalties=crews.filter(c=>c.penalty).map(c=>{const stageMatch=(c.penalty||'').match(/TC\s*\d+/i),amountMatch=(c.penalty||'').match(/([\d.]+)\s*s/i);return{id:'pen-'+c.num+'-'+Date.now(),num:c.num,stage:stageMatch?stageMatch[0].toUpperCase():'TC 05',reason:(c.penalty||'').replace(/^[\d.]+\s*s\s*·\s*/i,''),amount:amountMatch?amountMatch[1]:'0',unit:'s'}});events.forEach(e=>detailStore[e.id]={crews:cloneData(crews),itinerary:cloneData(itinerary),penalties:cloneData(demoPenalties)});let activeEventId=null,penalties=[];
-try{const saved=JSON.parse(localStorage.getItem('rallyOnlineData')||'null');if(saved?.events?.length){events.splice(0,events.length,...saved.events);Object.assign(detailStore,saved.details||{})}}catch(err){console.warn('No se pudieron cargar los datos guardados.',err)}Object.values(detailStore).forEach(d=>{if(!Array.isArray(d.penalties))d.penalties=(d.crews||[]).filter(c=>c.penalty).map(c=>{const m=(c.penalty||'').match(/([\d.]+)\s*s/i),stage=(c.penalty||'').match(/TC\s*\d+/i);return{id:'migrated-'+c.num+'-'+Math.random().toString(36).slice(2),num:c.num,driver:c.driver,co:c.co,team:c.team,make:c.make,car:c.car,cat:c.cat,stage:stage?stage[0].toUpperCase():'TC 05',reason:(c.penalty||'').replace(/^[\d.]+\s*s\s*·\s*/i,''),amount:m?m[1]:'0',unit:'s'}})});
+try{const saved=JSON.parse(localStorage.getItem('rallyOnlineData')||'null');if(saved&&Array.isArray(saved.events)){events.splice(0,events.length,...saved.events);Object.keys(detailStore).forEach(k=>delete detailStore[k]);Object.assign(detailStore,saved.details||{})}else if(window.RALLY_SUPABASE&&window.RALLY_SUPABASE.url){events.splice(0);Object.keys(detailStore).forEach(k=>delete detailStore[k])}}catch(err){console.warn('No se pudieron cargar los datos guardados.',err)}Object.values(detailStore).forEach(d=>{if(!Array.isArray(d.penalties))d.penalties=(d.crews||[]).filter(c=>c.penalty).map(c=>{const m=(c.penalty||'').match(/([\d.]+)\s*s/i),stage=(c.penalty||'').match(/TC\s*\d+/i);return{id:'migrated-'+c.num+'-'+Math.random().toString(36).slice(2),num:c.num,driver:c.driver,co:c.co,team:c.team,make:c.make,car:c.car,cat:c.cat,stage:stage?stage[0].toUpperCase():'TC 05',reason:(c.penalty||'').replace(/^[\d.]+\s*s\s*·\s*/i,''),amount:m?m[1]:'0',unit:'s'}})});
 function persistData(){if(activeEventId)detailStore[activeEventId]={crews:cloneData(crews),itinerary:cloneData(itinerary),penalties:cloneData(penalties)};try{localStorage.setItem('rallyOnlineData',JSON.stringify({events,details:detailStore}))}catch(err){alert('No se pudieron guardar los cambios.')}}
 let currentEvent=null,currentPage='inicio',teamSub='inscritos',selectedStage='TC 08';
 const $=s=>document.querySelector(s);function plateHtml(e){if(e.plateUrl)return `<img class="plate-image" src="${String(e.plateUrl).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" alt="${e.name}">`;return `<span><b>${e.plate||''}</b>${e.name.split(' ').slice(0,3).join(' ').toUpperCase()}</span>`}function isDirectorView(){try{return directorAuthenticated}catch(_){return false}}function renderEvents(){const q=$('#eventSearch').value.toLocaleLowerCase('es'),yf=$('#yearFilter').value;const filtered=events.filter(e=>(!e.hidden||isDirectorView())&&(yf==='all'||String(e.year)===yf)&&(e.name+' '+e.type+' '+e.subtitle).toLocaleLowerCase('es').includes(q)).sort((a,b)=>b.year-a.year||b.date.localeCompare(a.date));const years=[...new Set(filtered.map(e=>e.year))];$('#eventGroups').innerHTML=years.map(y=>{const es=filtered.filter(e=>e.year===y);return `<section class="year-group"><div class="year-head" role="button" tabindex="0"><h2>${y}</h2><span class="count">${es.length}</span><span class="chevron">⌃</span></div><div class="event-grid">${es.map(e=>`<article class="event-card${e.hidden?' is-hidden':''}" data-event="${e.id}" tabindex="0"><div class="plate ${e.tone}">${plateHtml(e)}</div><div class="event-copy"><div class="event-name">${e.name}${e.hidden?' <span class="hidden-badge">OCULTO</span>':''}</div><div class="event-type">${e.subtitle?e.subtitle+' · ':''}${e.type}</div></div><div class="date-badge"><span>${e.month}</span><b>${e.days}</b></div></article>`).join('')}</div></section>`}).join('');$('#noEvents').style.display=filtered.length?'none':'block';document.querySelectorAll('.event-card').forEach(c=>{c.addEventListener('click',()=>openEvent(c.dataset.event));c.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openEvent(c.dataset.event)}})});document.querySelectorAll('.year-head').forEach(h=>{const toggle=()=>h.parentElement.classList.toggle('closed');h.addEventListener('click',toggle);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})})}
@@ -327,7 +328,7 @@ window.RallyCloudHooks={rallyOnlineData(value){if(!value||!Array.isArray(value.e
     if(!window.confirm('¿Eliminar definitivamente «'+ev.name+'»? Se borrarán su itinerario, inscritos, tiempos y penalizaciones. Esta acción no se puede deshacer.'))return;
     var i=events.findIndex(function(e){return String(e.id)===String(ev.id)});
     if(i>=0)events.splice(i,1);
-    delete detailStore[ev.id];
+    delete detailStore[ev.id];try{var mgr=JSON.parse(localStorage.getItem('rallyControlManagerV1')||'null');if(Array.isArray(mgr)){var left=mgr.filter(function(r){return String(r.id)!==String(ev.id)});if(left.length!==mgr.length)localStorage.setItem('rallyControlManagerV1',JSON.stringify(left))}}catch(_){}
     activeEventId=null;currentEvent=null;
     crews.splice(0,crews.length);itinerary.splice(0,itinerary.length);penalties.splice(0,penalties.length);
     document.querySelector('#eventView').classList.add('hidden');document.querySelector('#homeView').classList.remove('hidden');document.querySelector('#crumb').classList.add('hidden');
@@ -439,6 +440,71 @@ window.RallyCloudHooks={rallyOnlineData(value){if(!value||!Array.isArray(value.e
   function syncLang(){if(langToggle&&langOptions)langToggle.setAttribute('aria-expanded',langOptions.classList.contains('hidden')?'false':'true')}
   syncLang();
   if(langToggle)langToggle.addEventListener('click',function(){setTimeout(syncLang,0)});
+})();
+</script>
+<style>
+/* Cabecera: botones de la derecha agrupados, sin solaparse */
+.top-actions{position:absolute;right:max(16px,calc((100% - 1500px)/2));top:50%;transform:translateY(-50%);z-index:3;display:flex;align-items:center;gap:8px}
+.top-actions>.theme-switch,.top-actions>.director-button{position:static!important;transform:none!important;right:auto!important;top:auto!important;white-space:nowrap}
+.director-button.is-active::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #ffffff40;vertical-align:1px}
+@media(max-width:650px){.top-actions{top:7px;right:8px;transform:none;gap:5px}.home-mode .top-actions{top:50%;transform:translateY(-50%)}}
+@media(max-width:650px){.top-actions>.director-button{font-size:0!important;padding:9px 9px!important}.top-actions>.director-button::after{content:"DIRECTOR";font-size:9px}.director-button.is-active::before{margin-right:5px;width:6px;height:6px}.home-mode .brand{justify-content:flex-start;padding-left:10px}.home-mode .brand-logo{width:130px}}
+/* Página principal: sin menú; el logo VRC vuelve a la web */
+.home-mode .menu{display:none!important}
+.home-mode .brand{cursor:pointer}
+.home-mode .brand:hover .brand-logo img{opacity:.75}
+.home-mode .brand:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:6px}
+/* Patrocinadores */
+body{min-height:100vh;display:flex;flex-direction:column}body>main.container{flex:1 0 auto;width:100%}.sponsors{flex-shrink:0}
+.sponsors{background:#0d0d0d;color:#bbb;border-top:1px solid #262626;padding:18px 0 22px;margin-top:24px}
+.sponsors-title{text-align:center;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#888;margin-bottom:14px}
+.sponsor-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.sponsor-track{display:flex;width:max-content;animation:sponsorScroll 18s linear infinite}
+.sponsor-marquee:hover .sponsor-track,.sponsor-marquee:focus-within .sponsor-track{animation-play-state:paused}
+.sponsor-group{display:flex;align-items:center;gap:72px;padding-right:72px}
+.sponsor{display:flex;align-items:center;gap:10px;height:64px;color:#fff;text-decoration:none;opacity:.85;transition:opacity .2s,transform .2s}
+.sponsor:hover,.sponsor:focus-visible{opacity:1;transform:scale(1.06)}
+.sponsor img{height:100%;width:auto;display:block}
+.sponsor-label{font:800 14px/1.05 Arial,Helvetica,sans-serif;letter-spacing:.04em}
+@keyframes sponsorScroll{to{transform:translateX(calc(-1 * var(--sponsor-shift,50%)))}}
+@media(max-width:650px){.sponsor{height:46px}.sponsor-group{gap:44px;padding-right:44px}.sponsor-label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.sponsor-track{animation:none;width:auto;justify-content:center;flex-wrap:wrap}.sponsor-group[aria-hidden]{display:none}.sponsor-group{flex-wrap:wrap;justify-content:center;padding:0 16px;gap:32px}}
+</style>
+<script>
+(function(){
+  var header=document.querySelector('.topbar'),theme=document.getElementById('themeSwitch'),dir=document.getElementById('directorButton');
+  var box=document.createElement('div');box.className='top-actions';
+  var lang=header.querySelector('.lang-switch');
+  if(lang)box.appendChild(lang);box.appendChild(theme);box.appendChild(dir);header.appendChild(box);
+  // Si i18n crea el botón EN/ES después, lo inserta antes de theme (ya dentro del grupo)
+  new MutationObserver(function(){dir.classList.toggle('is-active',/ACTIV|ON$/i.test(dir.textContent.trim()))}).observe(dir,{childList:true,characterData:true,subtree:true});
+  // Logo VRC en la página principal: volver a la web
+  var brand=document.getElementById('brand'),link=document.getElementById('backToWeb'),overlay=document.getElementById('leaveOverlay');
+  brand.setAttribute('role','link');
+  function syncBrandLink(){var home=document.body.classList.contains('home-mode');brand.tabIndex=home?0:-1;if(home){brand.setAttribute('aria-label','Volver a la web VRC');brand.title='Volver a la web VRC'}else{brand.removeAttribute('aria-label');brand.removeAttribute('title')}}
+  syncBrandLink();new MutationObserver(syncBrandLink).observe(document.body,{attributes:true,attributeFilter:['class']});
+  function goWeb(){if(!document.body.classList.contains('home-mode')||!link)return;var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!overlay){location.href=link.href;return}var r=brand.getBoundingClientRect();overlay.style.setProperty('--x',(r.left+r.width/2)+'px');overlay.style.setProperty('--y',(r.top+r.height/2)+'px');overlay.classList.add('active');setTimeout(function(){location.href=link.href},750)}
+  brand.addEventListener('click',goWeb);
+  brand.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();goWeb()}});
+})();
+</script>
+<script>
+/* Patrocinadores: repetir los logos hasta cubrir siempre todo el ancho */
+(function(){
+  var marquee=document.querySelector('.sponsor-marquee'),track=marquee&&marquee.querySelector('.sponsor-track');
+  if(!track)return;
+  var first=track.querySelector('.sponsor-group'),SECONDS_PER_GROUP=18;
+  function fill(){
+    var gw=first.getBoundingClientRect().width;if(!gw)return;
+    var need=Math.ceil(marquee.clientWidth/gw)+1,groups=track.querySelectorAll('.sponsor-group');
+    for(var i=groups.length;i<need;i++){var c=first.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1;a.setAttribute('aria-hidden','true')});c.querySelectorAll('img').forEach(function(im){im.alt=''});track.appendChild(c)}
+    track.style.setProperty('--sponsor-shift',gw+'px');
+    track.style.animationDuration=SECONDS_PER_GROUP+'s';
+  }
+  fill();
+  first.querySelectorAll('img').forEach(function(im){if(!im.complete)im.addEventListener('load',fill)});
+  window.addEventListener('load',fill);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fill,150)});
 })();
 </script>
 </body>
