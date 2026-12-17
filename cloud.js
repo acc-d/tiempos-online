@@ -389,6 +389,27 @@
       if (!loginBusy) loginBusy = this._login(email, password).finally(() => { loginBusy = null; });
       return loginBusy;
     },
+    // Piloto: comprueba la cuenta de la web VRC y devuelve su nombre (no da permiso de edición)
+    async vrcProfile(email, password) {
+      if (!enabled) return { ok: false, error: 'No se pudo conectar con Supabase.' };
+      await clientReady;
+      if (!vrcClient) return { ok: false, error: 'Falta la configuración de la web VRC (config.js).' };
+      const vrcLogin = await vrcClient.auth.signInWithPassword({ email, password });
+      if (vrcLogin.error || !vrcLogin.data.session) {
+        const msg = (vrcLogin.error && vrcLogin.error.message) || '';
+        return { ok: false, error: /confirm/i.test(msg) ? 'Confirma primero tu correo en la web VRC.' : 'Correo o contraseña incorrectos. Usa tu cuenta de la web VRC.' };
+      }
+      try {
+        const user = vrcLogin.data.session.user;
+        const { data: profile } = await vrcClient.from('profiles').select('nombre,apellido').eq('id', user.id).maybeSingle();
+        const nombre = String((profile && profile.nombre) || '').trim(), apellido = String((profile && profile.apellido) || '').trim();
+        return { ok: true, email: String(user.email || email).toLowerCase(), nombre, apellido, name: [nombre, apellido].filter(Boolean).join(' ') };
+      } catch (err) {
+        return { ok: false, error: 'No se pudo leer tu perfil de la web VRC.' };
+      } finally {
+        vrcClient.auth.signOut({ scope: 'local' }).catch(() => { /* nada */ });
+      }
+    },
     async _login(email, password) {
       if (!enabled) {
         return { ok: false, error: configured ? 'No se pudo conectar con Supabase.' : 'Supabase no está configurado (config.js).' };
