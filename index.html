@@ -513,5 +513,9 @@ body:not(.dark-mode) .sponsors{background:#fff;border-top-color:#e3e3e3;color:#5
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fill,150)});
 })();
 </script>
+<script>
+/* Patrocinadores: repite los logos hasta cubrir el ancho de la pantalla (en pantallas anchas quedaba un hueco) */
+(()=>{const marquees=[...document.querySelectorAll('.sponsor-marquee')];if(!marquees.length)return;const fill=()=>marquees.forEach(m=>{const track=m.querySelector('.sponsor-track'),[a,b]=track?track.querySelectorAll('.sponsor-group'):[];if(!a||!b)return;if(!a.dataset.base){a.dataset.base=a.children.length;b.dataset.base=b.innerHTML;b.dataset.count=b.children.length}while(a.children.length>Number(a.dataset.base))a.lastElementChild.remove();while(b.children.length>Number(b.dataset.count))b.lastElementChild.remove();const one=a.getBoundingClientRect().width;if(!one)return;const copies=Math.min(10,Math.max(1,Math.ceil(m.clientWidth/one)));for(let i=1;i<copies;i++){a.insertAdjacentHTML('beforeend',b.dataset.base);b.insertAdjacentHTML('beforeend',b.dataset.base)}track.style.animationDuration=(18*copies)+'s'});let t;const later=()=>{clearTimeout(t);t=setTimeout(fill,150)};document.querySelectorAll('.sponsor img').forEach(img=>{img.loading='eager';if(!img.complete)img.addEventListener('load',later,{once:true})});addEventListener('resize',later);addEventListener('load',later);fill()})();
+</script>
 </body>
 </html>
