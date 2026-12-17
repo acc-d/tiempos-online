@@ -411,12 +411,24 @@
     'Ese control ya existe para el equipo seleccionado.': 'That control already exists for the selected crew.',
     'La hora ideal se toma del itinerario. La hora real y la firma aparecerán cuando estén registradas.': 'The target time comes from the itinerary. The actual time and signature will appear once recorded.',
     'Configura el control y la hora de salida de cada participante. Los cambios se reflejan en la ficha central.': 'Set the control and start time for each entrant. Changes appear on the main card.',
-    'Todavía no hay tiempos para este tramo.': 'There are no times for this stage yet.'
+    'Todavía no hay tiempos para este tramo.': 'There are no times for this stage yet.',
+    'Automática': 'Automatic',
+    'No mostrar hora local': 'Hide local time',
+    'Zona horaria local': 'Local time zone',
+    'Tu hora local es la misma que la oficial': 'Your local time is the same as the official time',
+    'Servidor': 'Server',
+    'Tierra': 'Gravel',
+    'Asfalto': 'Tarmac'
   };
 
   // Frases que llevan datos dentro (números, tramos, nombres)
   var MONTHS = { ENE: 'JAN', FEB: 'FEB', MAR: 'MAR', ABR: 'APR', MAY: 'MAY', JUN: 'JUN', JUL: 'JUL', AGO: 'AUG', SEP: 'SEP', SEPT: 'SEP', OCT: 'OCT', NOV: 'NOV', DIC: 'DEC' };
   var RULES = [
+    [/^(Tierra|Asfalto): (.+)$/, function (m) { return (m[1] === 'Tierra' ? 'Gravel' : 'Tarmac') + ': ' + m[2]; }],
+    [/^(?:(Tierra|Asfalto) · )?Servidor (.+)$/, function (m) { return (m[1] ? (m[1] === 'Tierra' ? 'Gravel' : 'Tarmac') + ' · ' : '') + 'Server ' + m[2]; }],
+    [/^(\d{2}:\d{2})(?: \(([+−-])(\d+) día\))? tu hora$/, function (m) { return m[1] + (m[2] ? ' (' + m[2] + m[3] + (m[3] === '1' ? ' day' : ' days') + ')' : '') + ' your time'; }],
+    [/^Tu hora local: (.+)$/, function (m) { return 'Your local time: ' + m[1]; }],
+    [/^Automática \((.+)\)$/, function (m) { return 'Automatic (' + m[1] + ')'; }],
     [/^(\d+) sanci(?:ón|ones) impuestas? por dirección de carrera$/, function (m) { return m[1] + (m[1] === '1' ? ' penalty' : ' penalties') + ' imposed by race control'; }],
     [/^(\d{1,2}(?:, \d{1,2})*) y (\d{1,2})$/, function (m) { return m[1] + ' and ' + m[2]; }],
     [/^(.*?)(\d{1,2}(?:, \d{1,2})*) y (\d{1,2})( .*)?$/, function (m) { var head = m[1].replace(/ · $/, ''), t = head ? (translateCore(head) || head) + ' · ' : ''; return t + m[2] + ' and ' + m[3] + (m[4] ? m[4].replace(/\b(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SEPT?|OCT|NOV|DIC)\b/g, function (mo) { return MONTHS[mo]; }) : ''); }],
