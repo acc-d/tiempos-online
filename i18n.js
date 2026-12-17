@@ -372,12 +372,62 @@
     'domingo': 'Sunday',
 
     // Botón de idioma (su etiqueta se deja en el idioma al que cambia)
-    'Cambiar a español': 'Cambiar a español'
+    'Cambiar a español': 'Cambiar a español',
+
+    // Carnet: acceso de pilotos, carnet general y carga de controles horarios
+    'Este es el itinerario general.': 'This is the general itinerary.',
+    'Pulsa «Iniciar sesión» arriba a la derecha con tu cuenta de la web VRC para ver tu carnet de control.': 'Press «Sign in» at the top right with your VRC website account to see your time card.',
+    'Inicia sesión para ver tu equipo': 'Sign in to see your crew',
+    'Itinerario general del rally. Inicia sesión con tu cuenta VRC para ver tus horas de control, de salida y tus firmas.': 'General rally itinerary. Sign in with your VRC account to see your control times, start times and signatures.',
+    'Todavía no hay itinerario para este rally.': 'There is no itinerary for this rally yet.',
+    'Los pilotos verán directamente su carnet; la organización podrá además registrar horas y firmas.': 'Drivers will see their own time card; organisers can also record times and signatures.',
+    'Hola': 'Hi',
+    'Este es tu carnet de control': 'This is your time card',
+    'Elige tu equipo; lo recordaremos en este dispositivo.': 'Choose your crew; we will remember it on this device.',
+    'Es mi equipo': 'This is my crew',
+    'No es mi equipo': 'Not my crew',
+    'Comprobando…': 'Checking…',
+    'No se pudo iniciar sesión. Inténtalo de nuevo.': 'Could not sign in. Please try again.',
+    'No se pudo leer tu perfil de la web VRC.': 'Could not read your VRC website profile.',
+    'Campeonato / modalidad': 'Championship / format',
+    'Cargar controles horarios': 'Load time controls',
+    'Excel con columna PILOTO y columnas CH · se asigna a cada piloto inscrito': 'Excel with a DRIVER column and CH columns · assigned to each registered driver',
+    'Reagrupamiento / asistencia': 'Regroup / service',
+    'Control horario': 'Time control',
+    'Selecciona una prueba.': 'Select an event.',
+    'Carga primero los inscritos de la prueba: los controles se asignan buscando a cada piloto en la lista de inscritos.': 'Load the event entry list first: controls are assigned by finding each driver in the entry list.',
+    'No se encontró ninguna hoja con columna PILOTO y columnas CH.': 'No sheet with a DRIVER column and CH columns was found.',
+    'No se pudo leer el archivo.': 'The file could not be read.',
+    'Controles horarios reasignados a la nueva lista': 'Time controls reassigned to the new list',
+    'Ese código ya existe para este equipo.': 'That code already exists for this crew.',
+    'El código no puede estar vacío.': 'The code cannot be empty.',
+    'Control horario añadido y asignado al equipo': 'Time control added and assigned to the crew',
+    'Control y salida asignados al equipo': 'Control and start time assigned to the crew',
+    'Control asignado al participante': 'Control assigned to the entrant',
+    'Completa el código y el lugar del control.': 'Fill in the control code and location.',
+    'Completa el control y selecciona un equipo.': 'Fill in the control and select a crew.',
+    'Selecciona un equipo inscrito antes de añadir el control.': 'Select a registered crew before adding the control.',
+    'Ese código de control ya está asignado a este equipo.': 'That control code is already assigned to this crew.',
+    'Ese control ya existe para el equipo seleccionado.': 'That control already exists for the selected crew.',
+    'La hora ideal se toma del itinerario. La hora real y la firma aparecerán cuando estén registradas.': 'The target time comes from the itinerary. The actual time and signature will appear once recorded.',
+    'Configura el control y la hora de salida de cada participante. Los cambios se reflejan en la ficha central.': 'Set the control and start time for each entrant. Changes appear on the main card.',
+    'Todavía no hay tiempos para este tramo.': 'There are no times for this stage yet.'
   };
 
   // Frases que llevan datos dentro (números, tramos, nombres)
   var MONTHS = { ENE: 'JAN', FEB: 'FEB', MAR: 'MAR', ABR: 'APR', MAY: 'MAY', JUN: 'JUN', JUL: 'JUL', AGO: 'AUG', SEP: 'SEP', SEPT: 'SEP', OCT: 'OCT', NOV: 'NOV', DIC: 'DEC' };
   var RULES = [
+    [/^(\d+) sanci(?:ón|ones) impuestas? por dirección de carrera$/, function (m) { return m[1] + (m[1] === '1' ? ' penalty' : ' penalties') + ' imposed by race control'; }],
+    [/^(\d{1,2}(?:, \d{1,2})*) y (\d{1,2})$/, function (m) { return m[1] + ' and ' + m[2]; }],
+    [/^(.*?)(\d{1,2}(?:, \d{1,2})*) y (\d{1,2})( .*)?$/, function (m) { var head = m[1].replace(/ · $/, ''), t = head ? (translateCore(head) || head) + ' · ' : ''; return t + m[2] + ' and ' + m[3] + (m[4] ? m[4].replace(/\b(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SEPT?|OCT|NOV|DIC)\b/g, function (mo) { return MONTHS[mo]; }) : ''); }],
+    [/^No encontramos tu nombre en los inscritos de «(.+)»\. Elige tu equipo; lo recordaremos en este dispositivo\.$/, function (m) { return 'We could not find your name in the «' + m[1] + '» entry list. Choose your crew; we will remember it on this device.'; }],
+    [/^Aún no hay inscritos en «(.+)»\. Tu carnet aparecerá cuando la organización cargue la lista\.$/, function (m) { return 'There are no entries in «' + m[1] + '» yet. Your time card will appear once the organisers load the list.'; }],
+    [/^(.+) no tiene controles\. Cárgalos desde Excel o añádelos arriba\.$/, function (m) { return m[1] + ' has no controls. Load them from Excel or add them above.'; }],
+    [/^(\d+) controles horarios cargados$/, function (m) { return m[1] + ' time controls loaded'; }],
+    [/^(.+): (\d+) equipos · (\d+) controles nuevos, (\d+) actualizados\.(?: Sin coincidencia: (.+)\.)?$/, function (m) { return m[1] + ': ' + m[2] + ' crews · ' + m[3] + ' new controls, ' + m[4] + ' updated.' + (m[5] ? ' No match: ' + m[5] + '.' : ''); }],
+    [/^Ningún piloto del archivo coincide con los inscritos de «(.+)»\. Revisa que la prueba seleccionada sea la correcta\.$/, function (m) { return 'No driver in the file matches the «' + m[1] + '» entry list. Check that the right event is selected.'; }],
+    [/^Se asignarán (\d+) controles horarios a (\d+) equipos de «(.+?)»\.(?: No se encontraron en los inscritos \((\d+)\): (.+?))? Si un equipo ya tiene un control con el mismo código se actualizarán sus horas, conservando hora real y firma\. ¿Continuar\?$/,
+      function (m) { return m[1] + ' time controls will be assigned to ' + m[2] + ' crews of «' + m[3] + '».' + (m[4] ? ' Not found in the entry list (' + m[4] + '): ' + m[5] : '') + ' If a crew already has a control with the same code, its times will be updated, keeping the actual time and signature. Continue?'; }],
     [/^Salida (TC ?\d+|SHD|TC ?[A-Z0-9]+)$/i, function (m) { return m[1] + ' start'; }],
     [/^Salida de tramo · (.*)$/, function (m) { return 'Stage start · ' + m[1]; }],
     [/^(\d+) participantes · piloto, copiloto, coche y categoría$/, function (m) { return m[1] + ' entrants · driver, co-driver, car and category'; }],
